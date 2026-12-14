@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.egg-info/
+.pytest_cache/
+# Datos y artefactos pesados (no subir manuales con copyright ni modelos)
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+models/
+indexes/
+results/*
+!results/.gitkeep
+*.gguf
+.pytest_cache/

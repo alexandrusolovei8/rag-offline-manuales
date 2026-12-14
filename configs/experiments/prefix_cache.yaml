@@ -1,0 +1,9 @@
+# P3: prefix caching on/off. Ejecutar las preguntas en orden agrupadas por manual
+# para que el prefijo (system prompt + contexto común) se reutilice.
+name: prefix_cache
+order: grouped_by_manual       # grouped_by_manual | shuffled
+repeats: 3
+grid:
+  llm.prefix_caching: [false, true]
+  retrieval.top_k: [5, 10]
+metrics: [ttft, prompt_tokens, cached_tokens]

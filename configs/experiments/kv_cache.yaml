@@ -1,0 +1,6 @@
+# P3: crecimiento del KV cache frente a longitud de contexto
+name: kv_cache
+grid:
+  retrieval.top_k: [1, 3, 5, 10, 20]
+  retrieval.chunk_size: [512, 1024]
+metrics: [ttft, prompt_tokens, kv_cache_mb_theoretical, gpu_mem_mb]
