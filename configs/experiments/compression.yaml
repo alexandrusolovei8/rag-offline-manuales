@@ -1,7 +1,0 @@
-# P3: compresión de contexto frente a contexto completo
-name: compression
-grid:
-  compression.method: [none, truncate, llmlingua]
-  compression.target_ratio: [0.33, 0.5]
-  retrieval.top_k: [10]
-metrics: [ttft, prompt_tokens, exact_match, abstention, faithfulness_proxy]
