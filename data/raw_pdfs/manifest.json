@@ -1,0 +1,110 @@
+{
+  "documents": [
+    {
+      "doc_id": "plegem",
+      "title": "Plan Estatal General de Emergencias de Protección Civil (PLEGEM)",
+      "category": "plan_estatal",
+      "source": "BOE-A-2020-16349 (texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2020/BOE-A-2020-16349-consolidado.pdf",
+      "pages": 25,
+      "pages_with_text": 25,
+      "chars": 97702,
+      "approx_tokens": 25669,
+      "sha256": "c622335e33b9bafe0cacbfdb5dc616b074d8add2949ed3eb720b9af9ea02087a",
+      "bytes": 215384
+    },
+    {
+      "doc_id": "plan_sismico",
+      "title": "Plan Estatal de Protección Civil ante el Riesgo Sísmico",
+      "category": "plan_estatal",
+      "source": "BOE-A-2010-5661 (texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2010/BOE-A-2010-5661-consolidado.pdf",
+      "pages": 33,
+      "pages_with_text": 33,
+      "chars": 103318,
+      "approx_tokens": 30532,
+      "sha256": "5844822f9252367ae0fd0be4096170f6559031ecf2e594eabba0e856a88da860",
+      "bytes": 631870
+    },
+    {
+      "doc_id": "plan_inundaciones",
+      "title": "Plan Estatal de Protección Civil ante el Riesgo de Inundaciones",
+      "category": "plan_estatal",
+      "source": "BOE-A-2011-14277 (texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2011/BOE-A-2011-14277-consolidado.pdf",
+      "pages": 34,
+      "pages_with_text": 34,
+      "chars": 109888,
+      "approx_tokens": 28953,
+      "sha256": "5ae00d0556577ad1dfdba4610ff8de24384677d0919df2a8e223f9d9b8c7739d",
+      "bytes": 636740
+    },
+    {
+      "doc_id": "guia_inundaciones",
+      "title": "Guía de información al ciudadano ante el Riesgo de Inundaciones",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva (NIPO 126-23-087-X)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/08-Inundaciones_accesible.pdf/9b11b38f-447a-5eea-38bd-088def20096f",
+      "pages": 26,
+      "pages_with_text": 17,
+      "chars": 17233,
+      "approx_tokens": 5416,
+      "sha256": "c5686afc666078634797a2aca664cb60ebe5d4626b33a3444ea90580923d560f",
+      "bytes": 1686716
+    },
+    {
+      "doc_id": "guia_sismico",
+      "title": "Guía de información al ciudadano ante el Riesgo Sísmico",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva (NIPO 126-23-091-9)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/01-Riesgos_Sismico_accesible.pdf/4a195b9a-680e-6232-c471-8520f79af96e",
+      "pages": 22,
+      "pages_with_text": 14,
+      "chars": 13136,
+      "approx_tokens": 4252,
+      "sha256": "614c20cd49edd94a31b53f699673386f1090466b72396e534b643251004bdc57",
+      "bytes": 793906
+    },
+    {
+      "doc_id": "guia_incendios_forestales",
+      "title": "Guía de información al ciudadano ante Incendios Forestales",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/02-Incendios_Forestales_accesible.pdf/ba63caa6-901f-31c0-a4f3-5f0b7c87d927",
+      "pages": 22,
+      "pages_with_text": 15,
+      "chars": 11330,
+      "approx_tokens": 3282,
+      "sha256": "b9a95462837478d72bfe6a7881f35a7679c4ef6765780cbcf23ea002ca53a01a",
+      "bytes": 3034326
+    },
+    {
+      "doc_id": "guia_autoproteccion",
+      "title": "Guía de información al ciudadano sobre Autoprotección",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva (NIPO 126-23-097-1)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/07-Autoproteccion_accesible.pdf/4344b9ea-05ef-6415-0223-10ab4257effd",
+      "pages": 24,
+      "pages_with_text": 18,
+      "chars": 13839,
+      "approx_tokens": 3874,
+      "sha256": "703b0a5cb7037482e1cc70e42c2398e7e932da912751d0257fc012d49e0805f0",
+      "bytes": 2942848
+    },
+    {
+      "doc_id": "folleto_emergencia_nuclear",
+      "title": "Información a la población sobre medidas a adoptar en caso de emergencia nuclear",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Material de divulgación (riesgo nuclear/radiológico)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/Folleto-Informacion-a-la-poblacion-sobre-medidas-a-adoptar-en-caso-de-emerg.pdf/98ea65e0-86b0-d3eb-48c3-d09c16a5c940",
+      "pages": 2,
+      "pages_with_text": 2,
+      "chars": 6201,
+      "approx_tokens": 1875,
+      "sha256": "7055cb95df8c6fe3614d891fc937b79c04abd5a39cbc3f4ba69f8a116e418162",
+      "bytes": 1014609
+    }
+  ],
+  "failed": [],
+  "token_counter": "Qwen/Qwen3-Embedding-0.6B"
+}

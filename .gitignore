@@ -1,17 +1,13 @@
 __pycache__/
 *.pyc
 .venv/
+venv/
 .env
 *.egg-info/
 .pytest_cache/
-# Datos y artefactos pesados (no subir manuales con copyright ni modelos)
-data/raw/*
-!data/raw/README.md
-data/processed/*
-!data/processed/.gitkeep
+# PDFs oficiales: no se versionan (se descargan con download_docs.py y se verifican por sha256
+# contra data/raw_pdfs/manifest.json). Van incluidos en el zip para Google Drive.
+data/raw_pdfs/*.pdf
 models/
-indexes/
-results/*
-!results/.gitkeep
+results/
 *.gguf
-.pytest_cache/

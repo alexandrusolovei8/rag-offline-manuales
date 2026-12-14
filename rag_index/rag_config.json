@@ -1,0 +1,123 @@
+{
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "embedding_device": "cpu",
+  "normalize_embeddings": true,
+  "faiss_index": "IndexFlatIP",
+  "similarity": "cosine (inner product on L2-normalized vectors)",
+  "token_counter": "Qwen/Qwen3-Embedding-0.6B",
+  "chunking": {
+    "chunk_tokens": 450,
+    "overlap_tokens": 64,
+    "min_tokens": 250,
+    "boundary": "section"
+  },
+  "n_chunks": 279,
+  "ocr_pages": {
+    "guia_autoproteccion": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "guia_incendios_forestales": [
+      11,
+      12,
+      13
+    ],
+    "guia_inundaciones": [
+      13,
+      15
+    ],
+    "guia_sismico": [
+      13,
+      14
+    ]
+  },
+  "documents": [
+    {
+      "doc_id": "folleto_emergencia_nuclear",
+      "title": "Información a la población sobre medidas a adoptar en caso de emergencia nuclear",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Material de divulgación (riesgo nuclear/radiológico)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/Folleto-Informacion-a-la-poblacion-sobre-medidas-a-adoptar-en-caso-de-emerg.pdf/98ea65e0-86b0-d3eb-48c3-d09c16a5c940",
+      "sha256": "7055cb95df8c6fe3614d891fc937b79c04abd5a39cbc3f4ba69f8a116e418162",
+      "n_chunks": 6
+    },
+    {
+      "doc_id": "guia_autoproteccion",
+      "title": "Guía de información al ciudadano sobre Autoprotección",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva (NIPO 126-23-097-1)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/07-Autoproteccion_accesible.pdf/4344b9ea-05ef-6415-0223-10ab4257effd",
+      "sha256": "703b0a5cb7037482e1cc70e42c2398e7e932da912751d0257fc012d49e0805f0",
+      "n_chunks": 12
+    },
+    {
+      "doc_id": "guia_incendios_forestales",
+      "title": "Guía de información al ciudadano ante Incendios Forestales",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/02-Incendios_Forestales_accesible.pdf/ba63caa6-901f-31c0-a4f3-5f0b7c87d927",
+      "sha256": "b9a95462837478d72bfe6a7881f35a7679c4ef6765780cbcf23ea002ca53a01a",
+      "n_chunks": 9
+    },
+    {
+      "doc_id": "guia_inundaciones",
+      "title": "Guía de información al ciudadano ante el Riesgo de Inundaciones",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva (NIPO 126-23-087-X)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/08-Inundaciones_accesible.pdf/9b11b38f-447a-5eea-38bd-088def20096f",
+      "sha256": "c5686afc666078634797a2aca664cb60ebe5d4626b33a3444ea90580923d560f",
+      "n_chunks": 12
+    },
+    {
+      "doc_id": "guia_sismico",
+      "title": "Guía de información al ciudadano ante el Riesgo Sísmico",
+      "category": "guia_ciudadano",
+      "source": "proteccioncivil.es · Colección Cultura Preventiva (NIPO 126-23-091-9)",
+      "url": "https://www.proteccioncivil.es/documents/20121/0/01-Riesgos_Sismico_accesible.pdf/4a195b9a-680e-6232-c471-8520f79af96e",
+      "sha256": "614c20cd49edd94a31b53f699673386f1090466b72396e534b643251004bdc57",
+      "n_chunks": 10
+    },
+    {
+      "doc_id": "plan_inundaciones",
+      "title": "Plan Estatal de Protección Civil ante el Riesgo de Inundaciones",
+      "category": "plan_estatal",
+      "source": "BOE-A-2011-14277 (texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2011/BOE-A-2011-14277-consolidado.pdf",
+      "sha256": "5ae00d0556577ad1dfdba4610ff8de24384677d0919df2a8e223f9d9b8c7739d",
+      "n_chunks": 76
+    },
+    {
+      "doc_id": "plan_sismico",
+      "title": "Plan Estatal de Protección Civil ante el Riesgo Sísmico",
+      "category": "plan_estatal",
+      "source": "BOE-A-2010-5661 (texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2010/BOE-A-2010-5661-consolidado.pdf",
+      "sha256": "5844822f9252367ae0fd0be4096170f6559031ecf2e594eabba0e856a88da860",
+      "n_chunks": 84
+    },
+    {
+      "doc_id": "plegem",
+      "title": "Plan Estatal General de Emergencias de Protección Civil (PLEGEM)",
+      "category": "plan_estatal",
+      "source": "BOE-A-2020-16349 (texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2020/BOE-A-2020-16349-consolidado.pdf",
+      "sha256": "c622335e33b9bafe0cacbfdb5dc616b074d8add2949ed3eb720b9af9ea02087a",
+      "n_chunks": 70
+    }
+  ],
+  "chunk_tokens_stats": {
+    "mean": 374.5,
+    "min": 80,
+    "max": 450,
+    "total": 104473
+  },
+  "embedding_dim": 1024,
+  "query_prompt_name": "query",
+  "passage_template": "{doc_title} — {section}\n{text}",
+  "embedding_seconds_cpu": 283.4,
+  "index_sha256": "fd42f858bb124f2120daa95faf97c19d1d329f52d27a37381815d1c968a62abb"
+}

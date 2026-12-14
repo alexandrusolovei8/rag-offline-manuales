@@ -1,0 +1,221 @@
+{
+  "version": "1.0",
+  "description": "4 escenarios de catástrofe en España con 5 preguntas encadenadas cada uno. Las respuestas de referencia están extraídas literalmente o casi literalmente de los PDFs del corpus (págs. = página del PDF). Pensado para medir TTFT, TPOT, pico de VRAM y Cache Hit Rate con preguntas seguidas sobre el mismo protocolo (usar pin_document_id del escenario).",
+  "metrics": ["ttft_ms", "tpot_ms", "peak_vram_mb", "prefix_cache_hit_rate", "keyword_recall", "retrieval_hit@k"],
+  "scenarios": [
+    {
+      "scenario_id": "S1_plegem",
+      "title": "Activación del PLEGEM ante una catástrofe multirriesgo",
+      "narrative": "Una DANA provoca daños en varias comunidades autónomas y se valora escalar la respuesta al nivel estatal.",
+      "pin_document_id": "plegem",
+      "questions": [
+        {
+          "id": "S1_Q1",
+          "turn": 1,
+          "question": "¿Cuáles son las fases del PLEGEM?",
+          "reference_answer": "Alerta y seguimiento permanente, preemergencia, emergencia de interés nacional, fase de apoyo a otros Sistemas Nacionales y fase de recuperación. Las fases de alerta y seguimiento permanente, preemergencia y emergencia de interés nacional son acumulativas.",
+          "keywords": ["alerta y seguimiento permanente", "preemergencia", "emergencia de interés nacional", "apoyo a otros Sistemas Nacionales", "recuperación"],
+          "expected_doc_ids": ["plegem"],
+          "expected_pages": [14, 15]
+        },
+        {
+          "id": "S1_Q2",
+          "turn": 2,
+          "question": "¿Quién declara la fase de preemergencia y supone eso que el Estado asume la dirección de la emergencia autonómica?",
+          "reference_answer": "La declara el Ministerio del Interior. La declaración de la preemergencia no supone la intervención de la Administración General del Estado en la dirección y gestión de las emergencias de interés autonómico.",
+          "keywords": ["Ministerio del Interior", "no supone la intervención"],
+          "expected_doc_ids": ["plegem"],
+          "expected_pages": [15]
+        },
+        {
+          "id": "S1_Q3",
+          "turn": 3,
+          "question": "¿Qué situaciones operativas define el PLEGEM y cuáles son acumulativas?",
+          "reference_answer": "Situación 1, situación 2, situación 3 y situación E. Las situaciones operativas 1, 2 y 3 son acumulativas aunque no se declaren sucesivamente.",
+          "keywords": ["Situación 1", "situación 2", "situación 3", "situación E", "acumulativas"],
+          "expected_doc_ids": ["plegem"],
+          "expected_pages": [16]
+        },
+        {
+          "id": "S1_Q4",
+          "turn": 4,
+          "question": "Si se declara la emergencia de interés nacional, ¿quién dirige el PLEGEM y a quién se encomienda la Dirección Operativa?",
+          "reference_answer": "La dirección corresponde a la persona titular del Ministerio del Interior, que encomienda la Dirección Operativa de la Emergencia a la persona titular de la jefatura de la Unidad Militar de Emergencias (UME), salvo que esta no se despliegue por la naturaleza de la emergencia. Se activa la situación operativa 3.",
+          "keywords": ["Ministerio del Interior", "Unidad Militar de Emergencias", "situación operativa 3"],
+          "expected_doc_ids": ["plegem"],
+          "expected_pages": [15, 17]
+        },
+        {
+          "id": "S1_Q5",
+          "turn": 5,
+          "question": "¿Qué papel tiene el CENEM durante la emergencia de interés nacional?",
+          "reference_answer": "El Centro Nacional de Seguimiento y Coordinación de Emergencias (CENEM) de la DGPCE es el centro instrumental y de comunicaciones en todas las fases; en las emergencias de interés nacional actúa como Centro de Coordinación Operativa, integrando la información de los Centros de Coordinación Operativa de las comunidades afectadas.",
+          "keywords": ["CENEM", "Centro de Coordinación Operativa", "centro instrumental y de comunicaciones"],
+          "expected_doc_ids": ["plegem"],
+          "expected_pages": [14]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S2_sismico",
+      "title": "Terremoto destructivo en el sureste peninsular",
+      "narrative": "Un sismo de magnitud elevada causa daños en varios municipios y el IGN difunde los primeros parámetros.",
+      "pin_document_id": "plan_sismico",
+      "questions": [
+        {
+          "id": "S2_Q1",
+          "turn": 1,
+          "question": "¿Qué parámetros debe acompañar toda notificación de un terremoto según el Plan Estatal ante el Riesgo Sísmico?",
+          "reference_answer": "Fecha y hora (UTC); parámetros focales (latitud, longitud, profundidad y magnitud Richter); estimación del área afectada; y estimación de intensidades (EMS) en los municipios del área afectada.",
+          "keywords": ["UTC", "latitud", "profundidad", "magnitud", "intensidades"],
+          "expected_doc_ids": ["plan_sismico"],
+          "expected_pages": [4]
+        },
+        {
+          "id": "S2_Q2",
+          "turn": 2,
+          "question": "¿Qué organismo gestiona la detección de movimientos sísmicos y de qué red depende?",
+          "reference_answer": "El Instituto Geográfico Nacional (IGN), del que depende la Red Sísmica Nacional.",
+          "keywords": ["Instituto Geográfico Nacional", "Red Sísmica Nacional"],
+          "expected_doc_ids": ["plan_sismico"],
+          "expected_pages": [4]
+        },
+        {
+          "id": "S2_Q3",
+          "turn": 3,
+          "question": "¿Qué fases y situaciones distingue el plan sísmico?",
+          "reference_answer": "A) Fase de intensificación del seguimiento e información (con la Situación 0 para sismos ampliamente sentidos); B) Fase de emergencia, con Situaciones 1, 2 y 3; C) Fase de normalización.",
+          "keywords": ["intensificación del seguimiento e información", "Situación 0", "Fase de emergencia", "normalización"],
+          "expected_doc_ids": ["plan_sismico"],
+          "expected_pages": [6]
+        },
+        {
+          "id": "S2_Q4",
+          "turn": 4,
+          "question": "¿Cuándo se pasa de la situación 1 a la situación 2 y qué caracteriza a la situación 3?",
+          "reference_answer": "Situación 1: la atención puede asegurarse con los medios y recursos disponibles en las zonas afectadas. Situación 2: la gravedad de los daños, el número de víctimas o la extensión hacen necesario el concurso de medios, recursos o servicios de fuera de dichas áreas. Situación 3: está en juego el interés nacional y así lo declara el Ministro del Interior.",
+          "keywords": ["medios y recursos disponibles", "fuera de dichas áreas", "interés nacional", "Ministro de Interior"],
+          "expected_doc_ids": ["plan_sismico"],
+          "expected_pages": [6]
+        },
+        {
+          "id": "S2_Q5",
+          "turn": 5,
+          "question": "Y como ciudadano, ¿qué debo hacer dentro de un edificio durante el terremoto?",
+          "reference_answer": "Buscar refugio bajo los dinteles de las puertas o de un mueble sólido (mesa, escritorio) o junto a un pilar o pared maestra; alejarse de ventanas, cristaleras y objetos que puedan caer; no usar el ascensor; usar linternas y no velas ni llamas.",
+          "keywords": ["dinteles", "mueble sólido", "ventanas", "ascensor", "linternas"],
+          "expected_doc_ids": ["guia_sismico"],
+          "expected_pages": [14],
+          "note": "La respuesta procede de una infografía leída por OCR."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S3_inundaciones",
+      "title": "Episodio de lluvias torrenciales e inundaciones",
+      "narrative": "AEMET emite avisos por precipitaciones muy fuertes y varios ríos se desbordan.",
+      "pin_document_id": "plan_inundaciones",
+      "questions": [
+        {
+          "id": "S3_Q1",
+          "turn": 1,
+          "question": "¿Cuándo se inicia la fase de pre-emergencia del Plan Estatal de Inundaciones y cuál es su objetivo?",
+          "reference_answer": "Se inicia, por lo general, a partir de notificaciones sobre predicciones meteorológicas de precipitaciones fuertes o muy fuertes u otras causas que puedan ocasionar inundaciones; su objetivo es la alerta de las autoridades y servicios implicados y la información a la población potencialmente afectada.",
+          "keywords": ["predicciones meteorológicas", "precipitaciones fuertes o muy fuertes", "alerta de las autoridades", "información a la población"],
+          "expected_doc_ids": ["plan_inundaciones"],
+          "expected_pages": [8]
+        },
+        {
+          "id": "S3_Q2",
+          "turn": 2,
+          "question": "¿Qué situaciones se distinguen dentro de la fase de emergencia por inundaciones?",
+          "reference_answer": "Situación 0: se prevé la inminencia de inundaciones con peligro para personas y bienes. Situación 1: inundaciones localizadas atendibles con medios de la zona. Situación 2: se supera la capacidad de los medios disponibles y se prevé agravación. Situación 3: emergencia de interés nacional declarada por el Ministro/a del Interior.",
+          "keywords": ["Situación 0", "Situación 1", "Situación 2", "Situación 3", "interés nacional"],
+          "expected_doc_ids": ["plan_inundaciones"],
+          "expected_pages": [9]
+        },
+        {
+          "id": "S3_Q3",
+          "turn": 3,
+          "question": "¿Qué es el Comité Estatal de Coordinación (CECO) en este plan?",
+          "reference_answer": "Es el órgano de participación de la Administración General del Estado en las funciones de preparación, implantación, actualización y aplicación del Plan Estatal frente al Riesgo de Inundaciones.",
+          "keywords": ["Comité Estatal de Coordinación", "preparación, implantación, actualización y aplicación"],
+          "expected_doc_ids": ["plan_inundaciones"],
+          "expected_pages": [10]
+        },
+        {
+          "id": "S3_Q4",
+          "turn": 4,
+          "question": "Si el agua empieza a entrar en mi casa o voy en coche, ¿qué recomienda Protección Civil?",
+          "reference_answer": "Salir de sótanos y plantas bajas, desconectar la electricidad y usar linterna, alejarse de ríos y zonas bajas dirigiéndose a zonas elevadas, evitar cruzar zonas inundadas a pie o en coche y abandonar el vehículo si es necesario.",
+          "keywords": ["sótanos", "energía eléctrica", "zonas más elevadas", "zonas inundadas", "vehículo"],
+          "expected_doc_ids": ["guia_inundaciones"],
+          "expected_pages": [13],
+          "note": "La respuesta procede de una infografía leída por OCR."
+        },
+        {
+          "id": "S3_Q5",
+          "turn": 5,
+          "question": "¿Qué debo hacer después de la inundación?",
+          "reference_answer": "No tocar ni pisar cables eléctricos caídos, no tomar alimentos mojados por el agua de la inundación, no beber agua no potable sin hervirla o filtrarla y no mover a los heridos (avisar a personal especializado).",
+          "keywords": ["cables eléctricos", "alimentos", "heridos", "potable"],
+          "expected_doc_ids": ["guia_inundaciones"],
+          "expected_pages": [19, 20]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S4_nuclear_autoproteccion",
+      "title": "Emergencia nuclear y autoprotección de la población",
+      "narrative": "Incidente en una central nuclear; los vecinos del entorno de 10 km reciben avisos por megafonía.",
+      "pin_document_id": "folleto_emergencia_nuclear",
+      "questions": [
+        {
+          "id": "S4_Q1",
+          "turn": 1,
+          "question": "Vivo a menos de 10 km de una central nuclear: ¿cómo me avisarán y qué debo hacer primero?",
+          "reference_answer": "El Ayuntamiento avisará por megafonía (fija y móvil). Hay que ponerse a cubierto dentro de un edificio con puertas y ventanas cerradas y el aire acondicionado apagado, dejar a los niños en la escuela, no colapsar el teléfono y seguir la radio y la televisión.",
+          "keywords": ["megafonía", "a cubierto", "ventanas", "aire acondicionado", "escuela"],
+          "expected_doc_ids": ["folleto_emergencia_nuclear"],
+          "expected_pages": [1]
+        },
+        {
+          "id": "S4_Q2",
+          "turn": 2,
+          "question": "¿Qué dosis de yoduro potásico corresponde a un adulto y a un niño de 5 años?",
+          "reference_answer": "Adultos y mayores de 12 años: 130 mg (1 cápsula). Niños de 3 a 12 años: 65 mg (1 ml). Se toma una única dosis salvo indicación contraria de las autoridades.",
+          "keywords": ["130 mg", "65 mg", "única dosis"],
+          "expected_doc_ids": ["folleto_emergencia_nuclear"],
+          "expected_pages": [2]
+        },
+        {
+          "id": "S4_Q3",
+          "turn": 3,
+          "question": "¿Cuánto puede durar el confinamiento y cuánto la estancia en albergues si hay evacuación?",
+          "reference_answer": "El confinamiento suele durar unas pocas horas y no debería prolongarse más de dos días. La permanencia en albergues de emergencia no debería superar una semana.",
+          "keywords": ["pocas horas", "dos días", "una semana"],
+          "expected_doc_ids": ["folleto_emergencia_nuclear"],
+          "expected_pages": [2]
+        },
+        {
+          "id": "S4_Q4",
+          "turn": 4,
+          "question": "¿Qué son las medidas de autoprotección y qué tipos de autoprotección existen?",
+          "reference_answer": "Son el conjunto de acciones encaminadas a la protección, realizadas por uno mismo, para sí mismo. Hay dos tipos: la autoprotección ciudadana (individual, familiar, en comunidades) y la autoprotección corporativa (medidas de una entidad pública o privada).",
+          "keywords": ["por uno mismo", "ciudadana", "corporativa"],
+          "expected_doc_ids": ["guia_autoproteccion"],
+          "expected_pages": [7, 8]
+        },
+        {
+          "id": "S4_Q5",
+          "turn": 5,
+          "question": "¿Qué norma regula los planes de autoprotección y quién debe redactarlos?",
+          "reference_answer": "El Real Decreto 393/2007, de 23 de marzo, Norma Básica de Autoprotección. El plan debe estar redactado y firmado por un técnico competente capacitado para dictaminar sobre los riesgos de la actividad.",
+          "keywords": ["393/2007", "técnico competente"],
+          "expected_doc_ids": ["guia_autoproteccion"],
+          "expected_pages": [19]
+        }
+      ]
+    }
+  ]
+}

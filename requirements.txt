@@ -1,0 +1,9 @@
+# RAG offline (CPU). En Colab torch ya viene instalado; no lo reinstales.
+pymupdf>=1.24            # extracción de texto de los PDFs (import pymupdf / fitz)
+faiss-cpu>=1.8           # índice vectorial (CPU: deja la VRAM libre para el LLM)
+sentence-transformers>=3.0
+transformers>=4.51       # necesario para Qwen3 (embeddings y LLM)
+numpy>=1.26
+requests>=2.31
+# Opcional, solo para re-ejecutar la ingesta con OCR de infografías: apt-get install tesseract-ocr tesseract-ocr-spa
+# Tests: pytest>=8
