@@ -166,6 +166,49 @@ Todos los archivos de resultados deben tener exactamente estas columnas para pod
 
 ## 6. Código estándar listo para copiar en `DeepLearning.ipynb`
 
+### Paso previo (Celda 1 — Montar Drive e instalar dependencias en cada sesión nueva de Colab)
+
+Ejecuta esta celda al principio del notebook (y siempre que se reinicie el entorno de ejecución de Colab). Monta tu carpeta del proyecto en Google Drive, instala las dependencias del RAG y el binario precompilado de `llama-cpp-python` con CUDA (~15 s, compatible con el runtime actual de Colab con **CUDA 13 + Tesla T4**), y verifica que el offload a GPU esté activo:
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+%cd /content/drive/MyDrive/rag_emergencias
+
+# 1. Dependencias del RAG (CPU)
+!pip install -q faiss-cpu "sentence-transformers>=3.0" "transformers>=4.51"
+
+# 2. Wheel precompilado de llama-cpp-python (CUDA) + runtime CUDA 12 (necesario en Colab con CUDA 13)
+!pip install -q --prefer-binary --only-binary=llama-cpp-python llama-cpp-python \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+!pip install -q nvidia-cuda-runtime-cu12 nvidia-cublas-cu12
+
+# 3. Precargar librerías CUDA 12 antes de importar llama_cpp
+import ctypes, glob, site, sys
+for mod in [k for k in sys.modules if k.startswith("llama_cpp")]:
+    del sys.modules[mod]
+for sp in site.getsitepackages():
+    for pattern in (
+        "nvidia/cuda_runtime/lib/libcudart.so.12",
+        "nvidia/cublas/lib/libcublasLt.so.12",
+        "nvidia/cublas/lib/libcublas.so.12",
+    ):
+        for path in glob.glob(f"{sp}/{pattern}"):
+            ctypes.CDLL(path, mode=ctypes.RTLD_GLOBAL)
+
+import llama_cpp
+assert llama_cpp.llama_supports_gpu_offload(), "GPU offload inactivo: verifica que la GPU T4 está activada"
+print("llama-cpp-python:", llama_cpp.__version__, "| GPU offload: OK")
+```
+
+> [!TIP]
+> Asegúrate antes en Colab de tener seleccionada la GPU (**Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU T4**). Si alguna vez cambian el runtime de Colab y `--only-binary` no encuentra wheel, puedes compilarlo una única vez solo para la T4 (`sm_75`) guardando el `.whl` en Drive:
+> ```python
+> !CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75" pip wheel --no-deps --wheel-dir=wheels llama-cpp-python
+> ```
+
+### Celda principal de evaluación (RAG vs. Sin RAG y Prefix Caching)
+
 Este bloque está adaptado exactamente a los atributos y métodos reales de `src/rag/retriever.py` y al formato v1.1 de `benchmarks/eval_queries.json`:
 
 ```python
