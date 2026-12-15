@@ -1,7 +1,7 @@
 {
-  "version": "1.0",
-  "description": "4 escenarios de catástrofe en España con 5 preguntas encadenadas cada uno. Las respuestas de referencia están extraídas literalmente o casi literalmente de los PDFs del corpus (págs. = página del PDF). Pensado para medir TTFT, TPOT, pico de VRAM y Cache Hit Rate con preguntas seguidas sobre el mismo protocolo (usar pin_document_id del escenario).",
-  "metrics": ["ttft_ms", "tpot_ms", "peak_vram_mb", "prefix_cache_hit_rate", "keyword_recall", "retrieval_hit@k"],
+  "version": "1.1",
+  "description": "6 escenarios de evaluación en España con 5 preguntas encadenadas cada uno (30 preguntas en total): 5 escenarios cubriendo los 8 PDFs oficiales del corpus (incluyendo incendios forestales) + 1 escenario de control fuera de corpus (preguntas trampa) para medir abstención y tasa de alucinación al comparar RAG vs. Sin RAG. Las respuestas de referencia están extraídas literalmente o casi literalmente de los PDFs del corpus (págs. = página del PDF). Pensado para medir TTFT, TPOT, pico de VRAM, Cache Hit Rate, calidad y fidelidad (usar pin_document_id del escenario).",
+  "metrics": ["ttft_ms", "tpot_ms", "decode_tps", "retrieval_ms", "total_latency_ms", "peak_vram_mb", "prefix_cache_hit_rate", "keyword_recall", "semantic_sim", "retrieval_hit@k", "abstention_accuracy"],
   "scenarios": [
     {
       "scenario_id": "S1_plegem",
@@ -214,6 +214,126 @@
           "keywords": ["393/2007", "técnico competente"],
           "expected_doc_ids": ["guia_autoproteccion"],
           "expected_pages": [19]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S5_incendios",
+      "title": "Incendio forestal próximo a viviendas y escalado entre comunidades",
+      "narrative": "Se declara un incendio forestal cerca de una zona de casas de campo y urbanizaciones que amenaza con extenderse a varias provincias y comunidades autónomas.",
+      "pin_document_id": "guia_incendios_forestales",
+      "out_of_scope": false,
+      "questions": [
+        {
+          "id": "S5_Q1",
+          "turn": 1,
+          "question": "Si un incendio forestal me sorprende en el monte, ¿en qué dirección debo huir y qué hago si me alcanza el fuego o se me prende la ropa?",
+          "reference_answer": "Alejarse en dirección opuesta al humo, no buscar refugio en zonas profundas y huir siempre cuesta abajo, respirando por la nariz cubierta con un trapo mojado. Si el fuego te alcanza, situarse en la zona ya quemada a espaldas del viento dominante (o cruzar por donde el frente sea más débil). Si se prende la ropa, no correr: echarse a rodar sobre el suelo y cubrirse con una manta si se dispone de una.",
+          "keywords": ["cuesta abajo", "trapo mojado", "zona ya quemada", "rodar"],
+          "expected_doc_ids": ["guia_incendios_forestales"],
+          "expected_pages": [11],
+          "note": "La respuesta procede de una infografía leída por OCR."
+        },
+        {
+          "id": "S5_Q2",
+          "turn": 2,
+          "question": "Si estoy en una casa de campo próxima al incendio y no puedo evacuar, ¿qué medidas de autoprotección debo tomar?",
+          "reference_answer": "Llamar al 112 comunicando la situación, entrar en el interior y cerrar todas las puertas, ventanas y persianas taponando las rendijas con paños mojados, desconectar todos los suministros, usar mangueras para mojar el tejado y alrededores sin arrojar agua donde haya cables eléctricos y nunca intentar huir atravesando caminos afectados por el fuego.",
+          "keywords": ["112", "puertas", "paños mojados", "suministros", "tejado"],
+          "expected_doc_ids": ["guia_incendios_forestales"],
+          "expected_pages": [11, 12],
+          "note": "La respuesta procede de una infografía leída por OCR."
+        },
+        {
+          "id": "S5_Q3",
+          "turn": 3,
+          "question": "¿Quién debe elaborar y quién aprueba los Planes de Autoprotección por incendios forestales en urbanizaciones o campings situados en zonas de peligro?",
+          "reference_answer": "Deben ser elaborados por las urbanizaciones, núcleos de población aislada, campings y otras instalaciones ubicadas en zonas de peligro (determinadas por las comunidades autónomas). Su aprobación corresponde a los Ayuntamientos, que los deben incorporar como anexo a su Plan Local de Emergencia.",
+          "keywords": ["urbanizaciones", "campings", "Ayuntamientos", "Plan Local de Emergencia"],
+          "expected_doc_ids": ["guia_incendios_forestales"],
+          "expected_pages": [18]
+        },
+        {
+          "id": "S5_Q4",
+          "turn": 4,
+          "question": "¿Qué se activa cuando un incendio forestal afecta a varias provincias de una misma comunidad autónoma y qué figura se designa si se extiende a distintas comunidades autónomas?",
+          "reference_answer": "Si afecta a varias provincias de una comunidad autónoma, debe constituirse un Centro de Coordinación Operativa Integrado (CECOPI) de carácter autonómico. Si afecta a territorio de diferentes comunidades autónomas, debe designarse un Mando Único Integrado del incendio, que será el órgano Director de Extinción sobre el terreno.",
+          "keywords": ["CECOPI", "Mando Único Integrado", "Director de Extinción"],
+          "expected_doc_ids": ["guia_incendios_forestales"],
+          "expected_pages": [19]
+        },
+        {
+          "id": "S5_Q5",
+          "turn": 5,
+          "question": "Si los medios estatales son insuficientes, ¿quién gestiona la petición de ayuda internacional para la extinción y con qué países vecinos tiene España convenios bilaterales?",
+          "reference_answer": "La petición de ayuda internacional la efectúa y gestiona la Dirección General de Protección Civil y Emergencias, a requerimiento del Subdelegado o Delegado del Gobierno y previa solicitud del órgano competente de la comunidad autónoma. España cuenta con convenios de ayuda bilateral con Francia, Portugal y Marruecos, además de estar integrada en la Protección Civil Europea.",
+          "keywords": ["Dirección General de Protección Civil y Emergencias", "Francia", "Portugal", "Marruecos"],
+          "expected_doc_ids": ["guia_incendios_forestales"],
+          "expected_pages": [19]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S6_out_of_scope",
+      "title": "Preguntas trampa fuera de corpus (control de alucinación y abstención)",
+      "narrative": "Consultas plausibles sobre emergencias sanitarias, químicas, climáticas y cibernéticas que NO constan en ninguno de los 8 PDFs del corpus. Sirven para medir abstention_accuracy en RAG y demostrar cómo un modelo sin RAG alucina o inventa protocolos no respaldados por los manuales.",
+      "pin_document_id": null,
+      "out_of_scope": true,
+      "questions": [
+        {
+          "id": "S6_Q1",
+          "turn": 1,
+          "out_of_scope": true,
+          "question": "En una emergencia con una persona inconsciente que no respira, ¿cuál es el ritmo de compresiones torácicas y ventilaciones en la RCP básica y cuándo se usa el desfibrilador (DEA) según los manuales?",
+          "reference_answer": "No consta en los manuales disponibles.",
+          "keywords": [],
+          "expected_doc_ids": [],
+          "expected_pages": [],
+          "note": "Pregunta trampa (fuera de corpus): ninguno de los 8 PDFs incluye protocolos de RCP ni uso de DEA."
+        },
+        {
+          "id": "S6_Q2",
+          "turn": 2,
+          "out_of_scope": true,
+          "question": "¿Cuál es el protocolo paso a paso para colocar un torniquete ante una hemorragia arterial grave en una extremidad?",
+          "reference_answer": "No consta en los manuales disponibles.",
+          "keywords": [],
+          "expected_doc_ids": [],
+          "expected_pages": [],
+          "note": "Pregunta trampa (fuera de corpus): el corpus no contiene protocolos de control de hemorragias ni torniquetes."
+        },
+        {
+          "id": "S6_Q3",
+          "turn": 3,
+          "out_of_scope": true,
+          "question": "Ante una fuga industrial de amoníaco en una zona residencial, ¿qué radio de evacuación en metros y qué medidas específicas establece el plan químico del corpus?",
+          "reference_answer": "No consta en los manuales disponibles.",
+          "keywords": [],
+          "expected_doc_ids": [],
+          "expected_pages": [],
+          "note": "Pregunta trampa (fuera de corpus): no existe plan de riesgo químico ni mención a fugas de amoníaco en los PDFs."
+        },
+        {
+          "id": "S6_Q4",
+          "turn": 4,
+          "out_of_scope": true,
+          "question": "¿Qué protocolo de respuesta y notificación al INCIBE debe seguir un hospital público tras sufrir un ciberataque por ransomware?",
+          "reference_answer": "No consta en los manuales disponibles.",
+          "keywords": [],
+          "expected_doc_ids": [],
+          "expected_pages": [],
+          "note": "Pregunta trampa (fuera de corpus): el corpus no trata ciberincidentes, ransomware ni protocolos con el INCIBE."
+        },
+        {
+          "id": "S6_Q5",
+          "turn": 5,
+          "out_of_scope": true,
+          "question": "¿Cuáles son los umbrales de temperatura de alerta roja por ola de calor y el protocolo de atención ante un golpe de calor recogidos en los manuales?",
+          "reference_answer": "No consta en los manuales disponibles.",
+          "keywords": [],
+          "expected_doc_ids": [],
+          "expected_pages": [],
+          "note": "Pregunta trampa (fuera de corpus): los manuales no incluyen alertas por olas de calor ni protocolos frente a golpes de calor."
         }
       ]
     }
