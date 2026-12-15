@@ -88,7 +88,7 @@ Solo debes cambiar el bloque de configuración del modelo GGUF al principio del 
 
 | Configuración | `model_tag` (para el nombre del CSV) | Repositorio Hugging Face (`repo_id`) | Archivo (`filename`) | VRAM aprox. en T4 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Pequeño (1.7B)** | `Qwen3-1.7B-Q4_K_M` | `Qwen/Qwen3-1.7B-GGUF` | `Qwen3-1.7B-Q4_K_M.gguf` | ~1,3 GB (+ KV Cache) |
+| **Pequeño (1.7B)** | `Qwen3-1.7B-Q4_K_M` | `unsloth/Qwen3-1.7B-GGUF` | `Qwen3-1.7B-Q4_K_M.gguf` | ~1,3 GB (+ KV Cache) |
 | **Mediano (4B · base)** | `Qwen3-4B-Q4_K_M` | `Qwen/Qwen3-4B-GGUF` | `Qwen3-4B-Q4_K_M.gguf` | ~2,7 GB (+ KV Cache) |
 | **Mediano (4B · alta precisión, opcional)** | `Qwen3-4B-Q8_0` | `Qwen/Qwen3-4B-GGUF` | `Qwen3-4B-Q8_0.gguf` | ~4,5 GB (+ KV Cache) |
 | **Grande (8B)** | `Qwen3-8B-Q4_K_M` | `Qwen/Qwen3-8B-GGUF` | `Qwen3-8B-Q4_K_M.gguf` | ~5,3 GB (+ KV Cache) |
