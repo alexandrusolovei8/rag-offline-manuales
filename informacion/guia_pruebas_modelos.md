@@ -337,7 +337,8 @@ def messages_to_chatml(messages: list[dict]) -> str:
 def generate_with_metrics(prompt: str, use_prefix_cache: bool) -> dict:
     if not use_prefix_cache:
         llm.reset()
-    prompt_ids = llm.tokenize(prompt.encode("utf-8"), add_bos=True)
+    _add_bos = llm._model.add_bos_token() if callable(getattr(getattr(llm, "_model", None), "add_bos_token", None)) else True
+    prompt_ids = llm.tokenize(prompt.encode("utf-8"), add_bos=_add_bos, special=True)
     prev_ids = list(llm._input_ids[:llm.n_tokens]) if use_prefix_cache else []
     lcp = 0
     for a, b in zip(prev_ids, prompt_ids):
