@@ -98,6 +98,8 @@ def main(argv=None) -> int:
         print(f"\n== Evaluación de recuperación (top_k={args.top_k}) sobre eval_queries.json")
         hits = n = 0
         for sc in data["scenarios"]:
+            if sc.get("out_of_scope"):
+                continue
             for qq in sc["questions"]:
                 r = rag.retrieve(qq["question"])
                 pages = {(c["doc_id"], p) for c in r.chunks for p in range(c["page_start"], c["page_end"] + 1)}

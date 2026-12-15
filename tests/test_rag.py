@@ -55,7 +55,7 @@ def test_retriever_deterministic_order_without_model():
 
 def test_eval_queries_schema():
     data = json.loads((ROOT / "benchmarks" / "eval_queries.json").read_text(encoding="utf-8"))
-    assert len(data["scenarios"]) == 4
+    assert len(data["scenarios"]) == 6
     for sc in data["scenarios"]:
         assert len(sc["questions"]) == 5
         assert [q["turn"] for q in sc["questions"]] == [1, 2, 3, 4, 5]
