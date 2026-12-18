@@ -1,7 +1,7 @@
-# Guía Homogénea de Pruebas entre Modelos (1.7B / 4B / 8B) y Comparativa RAG vs. Sin RAG
+# Guía Homogénea de Pruebas entre Modelos (Qwen3 1.7B / 4B / 8B + Phi-4-mini) y Optimizaciones
 
 > [!NOTE]
-> Esta guía explica de forma sencilla cómo se conecta el repositorio de GitHub (`rag-offline-manuales`) con el notebook de Google Colab (`DeepLearning.ipynb`), qué parámetros debemos mantener **idénticos** entre todas las pruebas y qué debemos modificar para evaluar **Qwen3-1.7B, Qwen3-4B y Qwen3-8B** (con y sin RAG) usando exactamente las mismas métricas.
+> Esta guía explica cómo se conecta el repositorio de GitHub (`rag-offline-manuales`) con los notebooks oficiales de Google Colab (`notebooks/*.ipynb`) y Google Drive (`rag_emergencias`), qué parámetros mantener **idénticos** en las pruebas base y cómo se organizan las **4 optimizaciones + el Stack Final Optimizado** sobre GPU Tesla T4 (16 GB).
 
 ---
 
@@ -41,12 +41,13 @@ flowchart LR
 | **`benchmarks/eval_queries.json`** | Dataset de evaluación v1.1: **6 escenarios × 5 turnos = 30 preguntas** (S1–S5 cubren los 8 PDFs + S6 preguntas trampa fuera de corpus). | **Impacto directo en el bucle de evaluación.** El notebook debe leer este archivo para todas las pruebas. Al añadir `S6_out_of_scope` (`out_of_scope: true`), el runner debe evaluar abstención en S6 y no mezclarlo en `keyword_recall` ni `retrieval_hit@k`. |
 | **`data/raw_pdfs/`** y **`src/rag/download_docs.py`** | Descarga y valida por `sha256` los 8 PDFs oficiales de Protección Civil/BOE. | **Sin impacto en Colab** durante inferencia normal (el notebook no lee los PDFs, solo lee `rag_index/`). Solo importa si se añaden manuales nuevos y se vuelve a ejecutar `ingest.py`. |
 | **`data/processed/`** y **`src/rag/ingest.py`** | Limpia el texto, aplica OCR a infografías, trocea en chunks (450 tokens / 64 overlap) y genera `rag_index/`. | **Sin impacto en Colab** salvo que se re-ejecute `ingest.py` y se sobrescriba `rag_index/`. |
-| **`src/rag/smoke_test.py`** | Script rápido para verificar el retriever y calcular `hit@k` en terminal (`python -m src.rag.smoke_test --eval`). | **No afecta al notebook**, pero ojo: su bucle `--eval` actual no filtra `out_of_scope: true`, por lo que contará las 5 preguntas trampa de S6 como fallos de recuperación si no se filtran. |
-| **`tests/test_rag.py`** y **`.github/workflows/tests.yml`** | Tests automáticos ejecutados por GitHub Actions (`pytest -q`) en cada `push`/`PR`. | **No afecta al notebook**, pero ojo: `test_eval_queries_schema()` tiene `assert len(data["scenarios"]) == 4`. Al pasar a 6 escenarios conviene actualizar ese `4` a `6` para que CI siga en verde. |
+| **`notebooks/`** | Notebooks oficiales listos para Colab (Opción A: clonan GitHub en `/content/rag-offline-manuales` y enlazan `models/` + `results/` a Drive): `eval_benchmark_colab.ipynb` (base), `opt1`–`opt4` y `stack_final_optimizado_colab.ipynb`. | **Cero desincronización:** todos ejecutan siempre la última versión de `src/`, `rag_index/` y `benchmarks/eval_queries.json` desde GitHub, compartiendo los `.gguf` y `.csv` vía Drive. |
+| **`src/rag/smoke_test.py`** | Script rápido para verificar el retriever y calcular `hit@k` en terminal (`python -m src.rag.smoke_test --eval`). | ✅ **Actualizado (`c906807`):** ya filtra `out_of_scope: true` para no penalizar S6. |
+| **`tests/test_rag.py`** y **`.github/workflows/tests.yml`** | Tests automáticos ejecutados por GitHub Actions (`pytest -q`) en cada `push`/`PR`. | ✅ **Actualizado (`c906807`):** `test_eval_queries_schema()` ya valida los 6 escenarios (`pytest` en verde). |
 | **`requirements.txt`** | Lista las dependencias del RAG en CPU (`pymupdf`, `faiss-cpu`, `sentence-transformers`, `transformers>=4.51`). | Define las versiones mínimas que instala Colab en la primera celda. No instalar `faiss-gpu` ni reinstalar `torch` en Colab. |
 
 > [!IMPORTANT]
-> **Sincronización GitHub → Google Drive:** Google Colab trabaja sobre `/content/drive/MyDrive/rag_emergencias`. Cuando se hace un cambio en este repositorio de GitHub (por ejemplo, actualizar `benchmarks/eval_queries.json`), **no aparecerá automáticamente en Colab** hasta que actualices esa carpeta en Drive (haciendo `git pull` dentro de esa carpeta si es un clon de Git, o copiando los archivos actualizados).
+> **Sincronización GitHub + Google Drive (Opción A, adoptada en `notebooks/*.ipynb`):** los notebooks clonan/actualizan el repo de GitHub en `/content/rag-offline-manuales` y enlazan por *symlink* solo `models/` y `results/` hacia `/content/drive/MyDrive/rag_emergencias` (carpeta compartida con permisos de Editor para todo el equipo). Así nunca se desincroniza `eval_queries.json` ni `retriever.py`.
 
 ---
 
@@ -88,10 +89,14 @@ Solo debes cambiar el bloque de configuración del modelo GGUF al principio del 
 
 | Configuración | `model_tag` (para el nombre del CSV) | Repositorio Hugging Face (`repo_id`) | Archivo (`filename`) | VRAM aprox. en T4 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Pequeño (1.7B)** | `Qwen3-1.7B-Q4_K_M` | `unsloth/Qwen3-1.7B-GGUF` | `Qwen3-1.7B-Q4_K_M.gguf` | ~1,3 GB (+ KV Cache) |
-| **Mediano (4B · base)** | `Qwen3-4B-Q4_K_M` | `Qwen/Qwen3-4B-GGUF` | `Qwen3-4B-Q4_K_M.gguf` | ~2,7 GB (+ KV Cache) |
-| **Mediano (4B · alta precisión, opcional)** | `Qwen3-4B-Q8_0` | `Qwen/Qwen3-4B-GGUF` | `Qwen3-4B-Q8_0.gguf` | ~4,5 GB (+ KV Cache) |
-| **Grande (8B)** | `Qwen3-8B-Q4_K_M` | `Qwen/Qwen3-8B-GGUF` | `Qwen3-8B-Q4_K_M.gguf` | ~5,3 GB (+ KV Cache) |
+| **Pequeño (1.7B)** | `Qwen3-1.7B-Q4_K_M` | `unsloth/Qwen3-1.7B-GGUF` | `Qwen3-1.7B-Q4_K_M.gguf` | ~2,46 GB (total T4) |
+| **Mediano (4B · base)** | `Qwen3-4B-Q4_K_M` | `Qwen/Qwen3-4B-GGUF` | `Qwen3-4B-Q4_K_M.gguf` | ~4,31 GB (total T4) |
+| **Mediano (4B · alta precisión)** | `Qwen3-4B-Q8_0` | `Qwen/Qwen3-4B-GGUF` | `Qwen3-4B-Q8_0.gguf` | ~6,01 GB (total T4) |
+| **Grande (8B)** | `Qwen3-8B-Q4_K_M` | `Qwen/Qwen3-8B-GGUF` | `Qwen3-8B-Q4_K_M.gguf` | ~6,40 GB (total T4) |
+| **Alternativo (3.8B · Microsoft)** | `Phi-4-mini-instruct-Q4_K_M` | `unsloth/Phi-4-mini-instruct-GGUF` | `Phi-4-mini-instruct-Q4_K_M.gguf` | ~4,02 GB (total T4) |
+
+> [!NOTE]
+> **Chat template de `Phi-4-mini-instruct`:** usa `<|system|>...<|end|><|user|>...<|end|><|assistant|>` con `stop=["<|end|>", "<|endoftext|>"]` y **sin `/no_think`** (solo aplica a Qwen3). Todos los notebooks en `notebooks/*.ipynb` lo gestionan automáticamente mediante `format_prompt()` según el `MODEL_PRESET`.
 
 > [!TIP]
 > **¿Cabe `Qwen3-8B-Q4_K_M` en la T4 de 16 GB?** Sí, holgadamente (~5,3 GB de pesos + ~1,2 GB de KV Cache en `f16` con `n_ctx=8192` ≈ 6,5–7,5 GB en total), precisamente porque `src/rag/retriever.py` corre el modelo de embeddings **en CPU** y no ocupa VRAM.
@@ -504,9 +509,35 @@ display(summary)
 
 ---
 
-## 8. Aviso sobre archivos del repositorio afectados por la ampliación de `eval_queries.json`
+## 8. Estado de `tests/test_rag.py` y `src/rag/smoke_test.py`
 
-Al pasar `benchmarks/eval_queries.json` de **4 a 6 escenarios** (añadiendo `S5_incendios` y `S6_out_of_scope`), tened en cuenta estos dos archivos del repositorio:
+Ambas adaptaciones para los 6 escenarios de `eval_queries.json` v1.1 ya están aplicadas en `main` (`c906807`):
+1. ✅ **`tests/test_rag.py`:** actualizado a `assert len(data["scenarios"]) == 6` (`pytest -q` pasa en verde).
+2. ✅ **`src/rag/smoke_test.py`:** salta escenarios `out_of_scope: true` en `--eval`.
 
-1. **`tests/test_rag.py` (línea 58):** tiene `assert len(data["scenarios"]) == 4`. Si hacéis `git push` a GitHub sin actualizar esa línea a `== 6`, el workflow automático `.github/workflows/tests.yml` marcará error en CI.
-2. **`src/rag/smoke_test.py` (líneas 100–106):** el comando `python -m src.rag.smoke_test --eval` recorre todos los escenarios buscando `expected_doc_ids` y `expected_pages`. Como `S6_out_of_scope` tiene esas listas vacías (`[]`), contará esas 5 preguntas como fallos si no se añade un `if sc.get("out_of_scope"): continue`.
+---
+
+## 9. Resumen de resultados verificados y Stack Final Optimizado
+
+### A. Línea base (5 modelos × 3 modos, `KV=f16`, `top_k=5`, `n_ctx=8192`)
+
+| Modelo | Modo | `ttft` T1 / T2–5 (ms) | `cache_hit` (S1–S5) | `decode_tps` | `total_ms` | `peak_vram` (MB) | `kw_recall` | `sem_sim` | `abstention` (S6) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Qwen3-1.7B-Q4** | `no_rag` / `rag_no_cache` / `rag_prefix_cache` | 63 · 760 / 784 · 983 / 832 | 34,0 % | 114,6 / **102,1** / 97,6 | 1.923 / **3.099** / 3.244 | **2.461** | 13,3 % / 81,3 % / 81,1 % | 0,617 / 0,776 / 0,758 | 0 % / **100 %** / **100 %** |
+| **Phi-4-mini-Q4** | `no_rag` / `rag_no_cache` / `rag_prefix_cache` | 157 · 1.177 / 1.181 · 1.594 / 1.305 | 33,5 % | 61,4 / 53,7 / 47,7 | 2.904 / 3.799 / 3.767 | 4.021 | 12,9 % / 72,7 % / 71,9 % | 0,644 / 0,780 / **0,792** | 0 % / **100 %** / **100 %** |
+| **Qwen3-4B-Q4** | `no_rag` / `rag_no_cache` / `rag_prefix_cache` | 186 · 1.821 / 1.848 · 2.388 / 1.986 | 34,0 % | 53,6 / 46,8 / 44,4 | 4.518 / 6.098 / 6.220 | 4.313 | 14,5 % / 79,4 % / 84,2 % | 0,654 / 0,764 / 0,763 | 0 % / **100 %** / **100 %** |
+| **Qwen3-4B-Q8** | `no_rag` / `rag_no_cache` / `rag_prefix_cache` | 140 · 1.718 / 1.742 · 2.280 / 1.947 | 34,0 % | 41,3 / 37,3 / 34,8 | 5.867 / 6.738 / 7.086 | 6.013 | 18,1 % / **84,6 %** / 77,7 % | 0,653 / 0,779 / 0,746 | 0 % / **100 %** / **100 %** |
+| **Qwen3-8B-Q4** | `no_rag` / `rag_no_cache` / `rag_prefix_cache` | 212 · 2.923 / 2.953 · 3.714 / 2.994 | 34,0 % | 27,6 / 22,0 / 21,4 | 8.496 / 10.647 / 10.693 | 6.397 | 24,2 % / **84,6 %** / 81,1 % | 0,649 / 0,770 / 0,762 | 0 % / **100 %** / **100 %** |
+
+*(Retrieval idéntico en todos los modelos: `doc_hit@5 = 96 %`, `page_hit@5 = 96 %`, `mrr = 0,93`. Destaca que `Qwen3-4B-Q8` domina a `Qwen3-8B-Q4`: empata en `84,6 %` recall, gana en `semantic_sim`, usa menos VRAM y es `+70 %` más rápido).*
+
+### B. Optimizaciones individuales y Stack Final (`Qwen3-4B-Q4_K_M`, `rag_no_cache`)
+
+| Notebook / Config | Qué cambia | `ttft` T2–5 (ms) | `decode_tps` | `total_ms` | `peak_vram` (MB) | `energy_j` | `kw_rec` | `sem_sim` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Baseline** (`eval_benchmark_colab.ipynb`) | `KV=f16`, `top_k=5`, `llama-cpp-python` | 1.857 | 46,8 | 6.098 | 4.313 | 349,6 | 79,4 % | 0,764 |
+| **Opt 1** (`opt1_flash_attn_kv_quant.ipynb`) | `flash_attn=True` + `KV=q8_0` | 1.347 (-27 %) | 48,4 | 5.453 (-10,6 %) | 3.449 (-20 %) | — | 81,4 % | 0,769 |
+| **Opt 2** (`opt2_prefill_batch_state_cache.ipynb`) | `n_batch=1024`, `pin=1`, `save_state`/`load_state` | *(T1: 2.388→1.975 ms, -17 %)* | — | — | 4.341 | — | 83,5 % | 0,761 |
+| **Opt 3** (`opt3_decode_prompt_lookup.ipynb`) | `Prompt-Lookup k=10` en `llama-server` C++ nativo | 1.603 | 74,8 (+60 %) | 4.617 (-24,3 %) | 3.741 (-572 MB) | — | 81,0 % | 0,766 |
+| **Opt 4** (`opt4_rag_threshold_hardware_energy.ipynb`) | `top_k=3` + `score_threshold=0.55` (0 J en S6) | 1.096 (-40 %) | 44,2 | 4.889 (-22,1 %) | 4.792 | 257,5 (-26 %) | 82,8 % | 0,783 |
+| **🏆 Stack Final** (`stack_final_optimizado_colab.ipynb`) | **Opt 1 + Opt 2 + Opt 3 (`llama-server`) + Opt 4** | **884 (-52 %)** *(T1 cache: 752 ms, -70 %)* | **77,2 (+65 %)** | **3.559 (-41,6 %)** | **3.217 (-25,4 %)** | **109,4 (-68,7 %)** | **82,8 %** | **0,786** |
